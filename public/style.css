@@ -1,0 +1,314 @@
+/* Добавьте в конец файла style.css */
+
+/* ========== КОММЕНТАРИИ ========== */
+.comments-section {
+    background: #0f121b;
+    border-radius: 24px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.comments-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.comment-item {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 3px solid #2dd4bf;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: #2dd4bf;
+}
+
+.comment-rating {
+    display: inline-block;
+    background: #2dd4bf20;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+}
+
+.comment-ip {
+    font-family: monospace;
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.comment-text {
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+.comment-date {
+    font-size: 0.7rem;
+    color: #64748b;
+    margin-top: 0.5rem;
+}
+
+.delete-comment-btn {
+    background: #f87171;
+    border: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.7rem;
+}
+
+.comment-section {
+    margin-top: 1.5rem;
+}
+
+.comment-section textarea {
+    width: 100%;
+    padding: 0.8rem;
+    background: #1e293b;
+    border: 1px solid #2dd4bf;
+    border-radius: 16px;
+    color: white;
+    font-family: inherit;
+    resize: vertical;
+}
+
+body.light .comment-section textarea {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.submit-rating-btn {
+    margin-top: 0.8rem;
+    background: linear-gradient(135deg, #2dd4bf, #0891b2);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 40px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* ========== ЧАТ ========== */
+.open-chat-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #2dd4bf, #0891b2);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 40px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1500;
+    box-shadow: 0 4px 15px rgba(45, 212, 191, 0.3);
+}
+
+.chat-panel {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 350px;
+    height: 500px;
+    background: #11161f;
+    border-radius: 20px;
+    border: 1px solid #2dd4bf;
+    display: flex;
+    flex-direction: column;
+    z-index: 1500;
+    transform: scale(0);
+    opacity: 0;
+    transition: all 0.3s ease;
+    transform-origin: bottom right;
+}
+
+.chat-panel.active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+body.light .chat-panel {
+    background: #ffffff;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #2dd4bf30;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.close-chat {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #b9c3e0;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.chat-message {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 0.5rem 0.8rem;
+    max-width: 85%;
+    word-wrap: break-word;
+}
+
+body.light .chat-message {
+    background: #e2e8f0;
+}
+
+.chat-message.admin {
+    background: #2dd4bf20;
+    border-left: 3px solid #2dd4bf;
+}
+
+.chat-message.own {
+    align-self: flex-end;
+    background: #0891b2;
+    color: white;
+}
+
+.chat-message-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    margin-bottom: 0.3rem;
+    color: #2dd4bf;
+}
+
+.chat-message-text {
+    font-size: 0.9rem;
+}
+
+.chat-message-time {
+    font-size: 0.6rem;
+    color: #94a3b8;
+    margin-top: 0.2rem;
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 0.8rem;
+    gap: 0.5rem;
+    border-top: 1px solid #2dd4bf30;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 0.6rem;
+    background: #1e293b;
+    border: 1px solid #2dd4bf;
+    border-radius: 40px;
+    color: white;
+    outline: none;
+}
+
+body.light .chat-input-area input {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.chat-input-area button {
+    background: #2dd4bf;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Админ-статус */
+.admin-status {
+    background: #2dd4bf20;
+    padding: 0.5rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.status-badge {
+    color: #2dd4bf;
+    font-weight: bold;
+}
+
+.admin-ip-actions {
+    margin: 1rem 0;
+    padding: 0.8rem;
+    background: #1e293b;
+    border-radius: 16px;
+}
+
+.admin-ip-actions h4 {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #2dd4bf;
+}
+
+.ip-input-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ip-input-group input {
+    flex: 1;
+    padding: 0.5rem;
+    background: #0a0c12;
+    border: 1px solid #2dd4bf;
+    border-radius: 40px;
+    color: white;
+}
+
+.admin-btn.small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+.blocked-ips-list {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    background: #1e293b;
+    border-radius: 16px;
+}
+
+.blocked-ips-list h4 {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+#blockedIpsContainer {
+    font-size: 0.8rem;
+    font-family: monospace;
+    word-break: break-all;
+}
+
+.loading-comments, .loading-chat {
+    text-align: center;
+    color: #94a3b8;
+    padding: 1rem;
+}

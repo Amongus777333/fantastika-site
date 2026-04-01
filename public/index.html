@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Фантастика: Бегство или взгляд в будущее?</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">🌙 Тёмная</button>
+
+    <div id="hiddenAdminBtn" class="hidden-admin-btn"></div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Фантастическая литература</h1>
+            <p class="subtitle">Бегство от реальности или взгляд в будущее?</p>
+            <div class="question-block">
+                <span class="question-mark">«А что, если?..»</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="info-section">
+            <h2>Что такое фантастика?</h2>
+            <p class="lead">Жанр, который исследует то, чего нет в реальности, но что могло бы быть.</p>
+            <div class="three-cols">
+                <div class="card"><h3>Научная фантастика</h3><p>Опора на реальные теории. Наука как двигатель сюжета.</p></div>
+                <div class="card"><h3>Фэнтези</h3><p>Миры магии и мифов. Героическое фэнтези и эпические саги.</p></div>
+                <div class="card"><h3>Антиутопия / Альт. история</h3><p>Иной путь развития человечества. Предупреждение.</p></div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2>Основоположники русской фантастики</h2>
+            <div class="authors">
+                <div class="author-card"><h3>Александр Беляев</h3><p>«Русский Жюль Верн». Писал о науке, теле, бессмертии.</p></div>
+                <div class="author-card"><h3>Владимир Обручев</h3><p>Геолог и писатель. «Земля Санникова», «Плутония».</p></div>
+            </div>
+        </section>
+
+        <div class="presentation-row">
+            <div class="unlock-button-container">
+                <button class="unlock-presentation-btn" id="unlockPresentationBtn">🔓 Разблокировать<br>презентацию</button>
+            </div>
+            <div class="first-slide-container" id="firstSlideContainer">
+                <div class="blur-overlay" id="blurOverlay"><div class="lock-icon">🔒</div></div>
+                <div class="first-slide-content">
+                    <div class="slide-number">Презентация</div>
+                    <h3 class="slide-title">Фантастика о теле и бессмертии</h3>
+                    <div class="slide-author">Александр Беляев (1884–1942)</div>
+                    <div class="slide-preview"><p>Главная тема — границы человеческого тела, жизнь и смерть, возможности науки.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="download-section" id="downloadSection" style="display: none;">
+            <a href="https://disk.yandex.ru/d/Nk2ulq1bJmK5oA" class="download-btn" id="downloadBtn" target="_blank">📥 Скачать презентацию (Яндекс.Диск)</a>
+            <div id="downloadBlockedMsg" style="display: none; color: #f87171; margin-top: 10px;">⚠️ Скачивание временно заблокировано администратором</div>
+        </div>
+
+        <section class="games-section">
+            <h2>Интерактив: Проверь себя</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <h3>📖 Угадай писателя</h3>
+                    <p>Кто написал «Голову профессора Доуэля»?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-btn">Стругацкие</button>
+                        <button class="quiz-btn">Беляев</button>
+                        <button class="quiz-btn">Велтистов</button>
+                    </div>
+                    <div class="quiz-feedback"></div>
+                </div>
+                <div class="game-card">
+                    <h3>🔮 Предсказания</h3>
+                    <p>Сопоставь писателя и предвидение:</p>
+                    <div class="match-game">
+                        <div class="match-left">
+                            <div class="match-item" data-match="belyaev">Беляев</div>
+                            <div class="match-item" data-match="veltistov">Велтистов</div>
+                            <div class="match-item" data-match="obruchev">Обручев</div>
+                        </div>
+                        <div class="match-right">
+                            <div class="match-item" data-match-id="belyaev">Подводная лодка</div>
+                            <div class="match-item" data-match-id="veltistov">Робот-друг</div>
+                            <div class="match-item" data-match-id="obruchev">Освоение Арктики</div>
+                        </div>
+                    </div>
+                    <div class="match-feedback"></div>
+                    <button id="reset-match" class="small-btn">Сбросить</button>
+                </div>
+                <div class="game-card">
+                    <h3>⚠️ Антиутопия</h3>
+                    <p>Какая книга Замятина предсказала тотальный контроль?</p>
+                    <div class="clicker-game">
+                        <button id="answer-we">«Мы»</button>
+                        <button id="answer-1984">«1984»</button>
+                        <button id="answer-oz">«О дивный новый мир»</button>
+                    </div>
+                    <div class="clicker-feedback"></div>
+                    <div class="clicker-counter">Попыток: <span id="attempts">0</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок оценки с комментарием -->
+        <section class="rating-section">
+            <h2>Оцените презентацию</h2>
+            <div class="star-rating">
+                <span class="star" data-value="1">☆</span><span class="star" data-value="2">☆</span>
+                <span class="star" data-value="3">☆</span><span class="star" data-value="4">☆</span>
+                <span class="star" data-value="5">☆</span>
+            </div>
+            <div class="rating-message"></div>
+            <div class="rating-stats">
+                Средняя оценка: <span id="avg-rating">—</span> (⭐ <span id="votes-count">0</span> голосов)
+            </div>
+            <div class="comment-section">
+                <textarea id="commentInput" placeholder="Оставьте комментарий (необязательно)" rows="3"></textarea>
+                <button id="submitRatingBtn" class="submit-rating-btn">Отправить оценку</button>
+            </div>
+        </section>
+
+        <!-- Блок комментариев -->
+        <section class="comments-section">
+            <h2>💬 Комментарии</h2>
+            <div id="commentsList" class="comments-list">
+                <p class="loading-comments">Загрузка комментариев...</p>
+            </div>
+        </section>
+
+        <footer class="conclusion">
+            <p>Фантастика — это не побег от реальности, а взгляд на неё под новым углом.</p>
+            <p class="quote">«Читайте фантастику — она расширяет границы возможного!»</p>
+        </footer>
+    </main>
+
+    <!-- Модалка пароля для презентации -->
+    <div class="password-modal-overlay" id="passwordModal">
+        <div class="password-modal">
+            <div class="modal-header"><h2>🔐 Введите пароль</h2><button class="close-modal" id="closeModal">✕</button></div>
+            <input type="password" id="passwordInput" placeholder="Введите пароль">
+            <button id="submitPassword">Разблокировать</button>
+            <div class="password-error" id="passwordError"></div>
+        </div>
+    </div>
+
+    <!-- Модалка вопросов для входа в админку -->
+    <div class="admin-quiz-modal" id="adminQuizModal">
+        <div class="admin-quiz-content">
+            <div class="modal-header"><h2>🔐 Вход в админ-панель</h2><button class="close-admin-quiz" id="closeAdminQuiz">✕</button></div>
+            <p>Ответьте на вопросы для входа:</p>
+            <div class="quiz-question">
+                <label>1. Что самое баганое в UNDERTAIL?</label>
+                <input type="text" id="q1" placeholder="Введите ответ">
+            </div>
+            <div class="quiz-question">
+                <label>2. Что обозначает красная душа?</label>
+                <input type="text" id="q2" placeholder="Введите ответ">
+            </div>
+            <div class="quiz-question">
+                <label>3. Мой новый ник в дс?</label>
+                <input type="text" id="q3" placeholder="Введите ответ">
+            </div>
+            <button id="submitAdminQuiz">Войти в админку</button>
+            <div class="admin-quiz-error" id="adminQuizError"></div>
+        </div>
+    </div>
+
+    <!-- Админ-панель -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-panel-content">
+            <div class="admin-header">
+                <h2>🛠️ Админ-панель</h2>
+                <button class="close-admin" id="closeAdminPanel">✕</button>
+            </div>
+            <div class="admin-status" id="adminStatus">
+                <span class="status-badge">🔓 Админ-режим активен</span>
+            </div>
+            <div class="admin-stats">
+                <h3>Статистика оценок</h3>
+                <p>Всего голосов: <span id="adminVotesCount">0</span></p>
+                <p>Средняя оценка: <span id="adminAvgRating">—</span></p>
+            </div>
+            <div class="admin-actions">
+                <h3>Управление комментариями</h3>
+                <button id="toggleIpDisplayBtn" class="admin-btn">👁️ Показывать IP в комментариях</button>
+                <div class="admin-ip-actions">
+                    <h4>Блокировка по IP</h4>
+                    <div class="ip-input-group">
+                        <input type="text" id="blockIpInput" placeholder="IP адрес">
+                        <button id="blockIpBtn" class="admin-btn small">🔒 Заблокировать IP</button>
+                    </div>
+                    <div class="ip-input-group">
+                        <input type="text" id="unblockIpInput" placeholder="IP адрес">
+                        <button id="unblockIpBtn" class="admin-btn small">🔓 Разблокировать IP</button>
+                    </div>
+                </div>
+                <div class="admin-ip-actions">
+                    <h4>Добавление админов</h4>
+                    <div class="ip-input-group">
+                        <input type="text" id="addAdminIpInput" placeholder="IP адрес">
+                        <button id="addAdminIpBtn" class="admin-btn small">👑 Добавить админа</button>
+                    </div>
+                    <div class="ip-input-group">
+                        <input type="text" id="removeAdminIpInput" placeholder="IP адрес">
+                        <button id="removeAdminIpBtn" class="admin-btn small danger">❌ Удалить админа</button>
+                    </div>
+                </div>
+                <button id="deleteByIpBtn" class="admin-btn danger">🗑️ Удалить сообщения по IP</button>
+                <button id="clearAllBtn" class="admin-btn danger">⚠️ Очистить все сообщения и оценки</button>
+                <button id="resetGamesBtn" class="admin-btn">🎮 Сбросить прогресс игр</button>
+                <button id="exportDataBtn" class="admin-btn">📤 Экспорт данных (JSON)</button>
+            </div>
+            <div id="blockedIpsList" class="blocked-ips-list">
+                <h4>Заблокированные IP:</h4>
+                <div id="blockedIpsContainer">—</div>
+            </div>
+            <div class="admin-message" id="adminMessage"></div>
+        </div>
+    </div>
+
+    <!-- Чат -->
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <h3>💬 Общий чат</h3>
+            <button class="close-chat" id="closeChatBtn">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <p class="loading-chat">Загрузка сообщений...</p>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Введите сообщение...">
+            <button id="sendChatBtn">📤</button>
+        </div>
+    </div>
+
+    <button class="open-chat-btn" id="openChatBtn">💬 Чат</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
